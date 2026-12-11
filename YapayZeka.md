@@ -1,4 +1,41 @@
 ﻿Bu dosyadaki oturum kayıtları yapay zekâ yardımıyla hazırlanır. Her kayıt, yalnızca belirtilen oturumun erişilebilir bağlamını kapsar. Öğrenciler kayıtları kontrol etmekten, kaynakları doğrulamaktan ve teslim edilen çalışmanın tamamını açıklayabilmekten sorumludur.
+ ## Oturum 1 - 28.11.2026
+
+### Oturum bilgileri
+- **Katılan öğrenci veya öğrenciler:** Nisanur Çakallı (`@nisanurcakalli98`)
+- **Kullanılan araç ve biliniyorsa model:** Google Gemini
+- **Çalışmanın amacı:** Masaüstü otopark doluluk tespiti projesi için klasik görüntü işleme yöntemlerini içeren 5 akademik kaynağın taranması, özetlenmesi ve `Literatur.md` dosyasının proje yönergesine uygun Markdown tablo formatında hazırlanması.
+- **İlgili uygulama commit'i veya pull request:** PR #5 
+
+### Yapay zekâ katkısı
+
+| İş | Katkı türü | İlgili dosya veya fonksiyon | Uygulama durumu |
+| :--- | :--- | :--- | :--- |
+| Klasik görüntü işleme tabanlı otopark doluluk tespiti çalışmalarının araştırılması ve 5 kaynağın önerilmesi | literatür desteği | `Literatur.md` | öneri (öğrenci tarafından kontrol edildi) |
+| Önerilen 5 kaynağın problem, yöntem, veri, sınırlılık ve projeye katkı başlıklarıyla Markdown tablosuna dönüştürülmesi | dokümantasyon, literatür desteği | `Literatur.md` | metin verildi (öğrenci tarafından düzenlenip dosyaya eklendi) |
+| Kaynakları karşılaştıran ve projede seçilecek yöntemleri gerekçelendiren değerlendirme paragrafının taslağının hazırlanması | dokümantasyon | `Literatur.md` | metin verildi |
+
+### Yöntem ve ders kapsamına uygunluk
+- İncelenen kaynaklarda yer alan klasik yöntemler: Arka plan farkı (background subtraction), Canny/Sobel kenar yoğunluğu, morfolojik açma/kapama filtreleri, perspektif düzeltme ve çizgi taşmalarına karşı iç ilgi bölgesi (inner ROI) analizi.
+- Dersin sınırlarıyla çelişen (derin öğrenme, hazır nesne tanıma modeli, OCR veya öğrenilen sınıflandırıcı içeren) herhangi bir yöntem önerilmemiştir.
+
+### Literatür taramasına yapay zekâ katkısı
+
+| Kaynak veya arama konusu | Yapay zekânın yaptığı işlem | Erişim ve doğrulama durumu | Literatur.md dosyasına katkı |
+| :--- | :--- | :--- | :--- |
+| Bong vd. (2008), Yusnita vd. (2012), Fabián (2008), Al-Kharusi & Al-Bahadly (2014), Zhang & Du (2020) | Klasik görüntü işleme tabanlı otopark tespiti kaynaklarının önerilmesi, yöntemlerin karşılaştırılması ve Markdown tablosu olarak düzenlenmesi | Yalnızca önerildi; tam metinler yapay zekâ tarafından okunmadı, bağlantılar ve DOI bilgileri harici olarak doğrulanmadı | Metin önerildi (öğrenci tarafından doğrulanıp düzeltilerek dosyaya eklendi) |
+
+### Doğrulama ve açık sorunlar
+- Önerilen 5 kaynağın tam metinleri yapay zekâ tarafından açılıp okunmadığı için bağlantı, DOI ve künye bilgilerinin öğrenci tarafından bizzat doğrulanması gerekti.
+- Önerilen kaynaklardan birinin (Kaynak 2) bağlantısının benzer isimli farklı bir çalışmaya yönlendiği, öğrencinin manuel kontrolü sırasında tespit edildi.
+
+### Öğrencinin dolduracağı bölüm
+- **Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?** Yapay zekânın önerdiği kaynak listesindeki bağlantıları tek tek kontrol ettim; Kaynak 2 için verilen hatalı bağlantıyı reddedip doğru makale bağlantısıyla değiştirdim.
+- **Hangi kodu ve sonucu kendimiz kontrol ettik?** `Literatur.md` dosyasının Markdown tablo önizlemesini ve tüm kaynak bilgilerinin yönergedeki başlıklara uygunluğunu kendim kontrol ettim.
+- **Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık?** Önerilen 5 kaynağın tamamının bağlantılarını ve özetlerini kendim açıp inceleyerek doğruladım.
+- **Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?** Kaynak 2'nin bağlantısının benzer isimli farklı bir makaleye gittiğini fark ederek doğru kaynağı buldum ve bağlantıyı düzelttim.
+- **Bu oturumda ne öğrendik?** Klasik görüntü işleme tabanlı otopark tespiti çalışmalarında arka plan farkı, kenar yoğunluğu ve renk uzayı yaklaşımlarının güçlü ve zayıf yönlerini karşılaştırmayı ve yapay zekânın önerdiği akademik kaynakları mutlaka bizzat doğrulamak gerektiğini öğrendim.
+- **Kaydı kontrol eden öğrenciler:** Nisanur Çakallı (`@nisanurcakalli98`)
 ## Oturum 2 - 11.12.2026
 
 ### Oturum bilgileri
