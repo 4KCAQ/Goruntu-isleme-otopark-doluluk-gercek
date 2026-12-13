@@ -129,3 +129,49 @@ Bu oturumda literatür taramasına katkı sağlanmadı.
   CIELAB renk uzayında parlaklık ($L$) ve kromatik ($a, b$) bileşenleri ayırarak `ref_bos.jpeg` referansı üzerinden gölge kaynaklı yanlış alarmları azaltmayı ve `inner ROI` kontrolleriyle çizgi taşması vakalarını yönetmeyi öğrendik. Ayrıca GitHub üzerinde ayrı bir branch açma, Pull Request ile issue bağlama ve ekip içi kod inceleme sürecini uygulamalı öğrendik.
 - **Kaydı kontrol eden öğrenciler:**
   Elif Cerit
+
+  Bu dosyadaki oturum kayıtları yapay zekâ yardımıyla hazırlanır. Her kayıt, yalnızca belirtilen oturumun erişilebilir bağlamını kapsar. Öğrenciler kayıtları kontrol etmekten, kaynakları doğrulamaktan ve teslim edilen çalışmanın tamamını açıklayabilmekten sorumludur.
+
+## Oturum 4 - 13.12.2026
+
+### Oturum bilgileri
+- Katılan öğrenci veya öğrenciler: Ersin Emre Akca (`@4KCAQ`)
+- Kullanılan araç ve biliniyorsa model: Gemini
+- Çalışmanın amacı: Konu 08 (Masaüstü Otopark Doluluk Tespiti) projesi için GitHub depo yapısının, ekip görev dağılımının (Issues/Branch/PR), perspektif düzeltme, görselleştirme ve veri doğrulama modüllerinin planlanması ve sürüm kontrol süreçlerinin yürütülmesi.
+- İlgili uygulama commit'i veya pull request: Main
+
+### Yapay zekâ katkısı
+
+| İş | Katkı türü | İlgili dosya veya fonksiyon | Uygulama durumu |
+| :--- | :--- | :--- | :--- |
+| Ekip görev paylaşımı ve GitHub Issues/Branch/PR iş akışının planlanması | dokümantasyon | GitHub Issues (`#1`, `#2`, `#3`) | önerildi, öğrenci tarafından GitHub arayüzünde uygulandı |
+| Perspektif düzeltme, ara görsel üretimi ve etiket doğrulama modüllerinin görev kapsamının netleştirilmesi | yöntem önerisi | `src/test_warp.py`, `src/pipeline_gorsel.py`, `src/dogrula.py` | önerildi, öğrenci tarafından kendi çalışma klasöründe uygulandı |
+| Yerel Git deposunun sıfırlanıp yalnızca ilgili modüllerle `main` dalına aktarılması ve ekip üyelerinin branch/PR akışı için terminal komutlarının hazırlanması | kod üretimi | Git CLI komutları (`git init`, `git checkout -b`, `git add`, `git commit`, `git push`) | kodu verildi, öğrenci tarafından uygulandı |
+| `Literatur.md` Pull Request incelemesi için Code Review yorum taslağının hazırlanması | dokümantasyon | `Literatur.md` (PR `#5` inceleme yorumu) | önerildi, öğrenci tarafından GitHub PR incelemesinde kullanıldı |
+
+### Yöntem ve ders kapsamına uygunluk
+- Kullanılan veya önerilen görüntü işleme yöntemleri ve kısa gerekçeleri: Eğik açıyla çekilen masaüstü otopark görüntülerinin standart kuşbakışı düzleme hizalanması için renk uzayı dönüşümü (CIELAB beyazlık maskesi), kontur ve çokgen yaklaşıklığı ile 4 noktalı perspektif dönüşümü (`600x900` piksel) ve 6 park bölmesi için ilgi bölgesi (ROI) çıkarımı esas alınmıştır. Görüntü yorumlamada yalnızca klasik görüntü işleme ve geometrik kurallar benimsenmiştir.
+- Dersin sınırlarıyla çelişen öneri varsa ne olduğu ve düzeltilip düzeltilmediği: Ders sınırlarıyla çelişen (derin öğrenme, hazır nesne tanıma modeli, OCR veya öğrenilen sınıflandırıcı içeren) herhangi bir öneride bulunulmamıştır.
+
+### Literatür taramasına yapay zekâ katkısı
+Bu oturumda literatür taramasına katkı sağlanmadı. (Ekip üyesi Nisanur Çakallı tarafından hazırlanan `Literatur.md` içeriğinin ders yönergesi kriterleri açısından kontrolü ve Pull Request inceleme yorumu taslağı sunuldu.)
+
+### Doğrulama ve açık sorunlar
+- Gerçekten çalıştırılan test veya deneyler ve gözlenen sonuçlar: Yapay zekâ ortamında Python betikleri (`src/test_warp.py`, `src/pipeline_gorsel.py`, `src/dogrula.py`) doğrudan çalıştırılmamıştır; bu dosyaların yerel geliştirme ortamındaki çalıştırma ve doğrulama sonuçları öğrenci kontrolüne tabidir (`doğrulanmadı`).
+- Çalıştırılmayan kontroller, bilinen hatalar ve belirsizlikler: İlk kurulumda `README.md` dosyasının sorumluluk dağılımı netleştirilmiş, Nisanur Çakallı'nın kendi dalından oluşturabilmesi için `main` dalından kaldırılması kararlaştırılmıştır.
+- Önerilip kullanılmayan veya hatalı olduğu anlaşılan öneriler: Başlangıçta ayrı bir `src/bg_subtraction.py` modülü önerilmiş, ancak proje klasör yapısında bu işlevin doğrudan `src/detect_occupancy.py` içinde yer aldığı öğrenci tarafından bildirilerek görev dağılımı düzeltilmiştir.
+- Varsa doğrulanmayı bekleyen kaynak bilgileri ve literatür yorumları: `Literatur.md` içinde yer alan 5 akademik kaynağın künye, DOI ve tam metin doğrulaması ekip üyelerinin sorumluluğundadır.
+
+### Öğrencinin dolduracağı bölüm
+- Yapay zekâ çıktısında neyi değiştirdik veya reddettik, neden?
+  Başlangıçta yapay zekânın proje yapımızda varmış gibi önerdiği ayrı arka plan çıkarma dosyası ismini reddettik; çünkü bu işlem zaten `src/detect_occupancy.py` modülümüzün içinde yer alıyor. Ayrıca `README.md` dosyasının sorumluluğunu Nisanur'a devrederek `main` dalındaki şablonu kaldırdık ve ekip üyelerinin kendi dallarından yükleme yapacağı şekilde iş akışını düzenledik.
+- Hangi kodu ve sonucu kendimiz kontrol ettik?
+  `src/test_warp.py`, `src/pipeline_gorsel.py` ve `src/dogrula.py` betiklerini yerel bilgisayarımızda çalıştırarak eğik açılı A4 masaüstü otopark görüntülerinin `600x900` kuşbakışı düzleme hizalanmasını, 6 park bölmesi (ROI) çıkarımını ve `data/labels.csv` doğrulama çıktılarını kontrol ettik. Ayrıca Git CLI komutlarının doğru dosyaları `main` dalına aktardığını GitHub üzerinden doğruladık.
+- Önerilen kaynaklardan hangilerini kendimiz okuyup doğruladık?
+  Bu oturumda yapay zekâdan yeni bir akademik kaynak önerisi alınmadı; ekip üyemiz Nisanur Çakallı tarafından `Literatur.md` dosyasına eklenen 5 makalenin (Bong vd., 2008; Yusnita vd., 2012; Fabián, 2008; Al-Kharusi ve Al-Bahadly, 2014; Zhang ve Du, 2020) erişim bağlantıları ve yöntem özetleri kontrol edilerek doğrulandı.
+- Yapay zekânın kaynak bilgisi veya yorumunda hangi düzeltmeleri yaptık?
+  Bu oturumda yapay zekâ tarafından yeni bir literatür kaynağı üretilmediği için kaynak bilgisinde düzeltme gerekmedi; ancak Pull Request inceleme yorumunun ders yönergesindeki klasik görüntü işleme sınırlarını net biçimde vurgulaması sağlandı.
+- Bu oturumda ne öğrendik?
+  Çok kişili bir görüntü işleme projesinde çakışma (merge conflict) yaşamadan çalışmak için Issue görev dağılımı, ayrı geliştirme dalları , Pull Request açma ve başka bir ekip üyesinin kodu inceleyip onaylaması  süreçlerinin nasıl yürütüleceğini öğrendik.
+- Kaydı kontrol eden öğrenciler:
+  Ersin Emre Akca (`@4KCAQ`)
